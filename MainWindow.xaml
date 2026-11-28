@@ -1,0 +1,48 @@
+﻿<Window x:Class="lab_rabota_Moldokhunova_R_.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар — Вариант 5" Height="480" Width="560">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="170"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Наименование:" VerticalAlignment="Center"/>
+        <TextBox   Grid.Row="0" Grid.Column="1" x:Name="TbName" Margin="0,4"
+                   PreviewKeyDown="NoSpace_PreviewKeyDown"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Цена (руб.):" VerticalAlignment="Center"/>
+        <TextBox   Grid.Row="1" Grid.Column="1" x:Name="TbPrice" Margin="0,4"
+                   PreviewTextInput="Number_PreviewTextInput"
+                   PreviewKeyDown="NoSpace_PreviewKeyDown"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Год выпуска:" VerticalAlignment="Center"/>
+        <TextBox   Grid.Row="2" Grid.Column="1" x:Name="TbYear" Margin="0,4"
+                   PreviewTextInput="Number_PreviewTextInput"
+                   PreviewKeyDown="NoSpace_PreviewKeyDown"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Слово-триггер:" VerticalAlignment="Center"/>
+        <TextBox   Grid.Row="3" Grid.Column="1" x:Name="TbKeyword" Margin="0,4" Text="TV"
+                   PreviewKeyDown="NoSpace_PreviewKeyDown"/>
+
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,12">
+            <Button x:Name="BtnAge"     Content="Сколько лет назад выпущен" Width="220" Margin="0,0,10,0"
+                    Click="BtnAge_Click"/>
+            <Button x:Name="BtnRaise"   Content="Увеличить цену на 20% (если есть слово)" Width="290"
+                    Click="BtnRaise_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="5" Grid.ColumnSpan="2" x:Name="TbResult"
+                   TextWrapping="Wrap" FontSize="14" Foreground="DarkBlue" Margin="0,8"/>
+    </Grid>
+</Window>
